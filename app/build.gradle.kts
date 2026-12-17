@@ -137,7 +137,7 @@ android {
     defaultConfig {
         applicationId = "com.nuvio.tv"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        minSdk = 24
+        minSdk = 22
         targetSdk = 36
         versionCode = 1087
         versionName = "1.2.0-beta.8"
