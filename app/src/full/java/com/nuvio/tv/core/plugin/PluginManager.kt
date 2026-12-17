@@ -1258,7 +1258,25 @@ class PluginManager @Inject constructor(
         Log.d(TAG, "Downloaded ${newScrapers.size}/${plugins.size} extensions for repo $repoId")
     }
 
+    init {
+        // Preload the CNC Verse external repository for the dedicated TV build.
+        // Existing user repositories are preserved; the repo is added only once.
+        syncScope.launch {
+            val cncRepoUrl = CNC_VERSE_REPO_URL
+            val alreadyAdded = dataStore.repositories.first().any {
+                it.url.trimEnd('/') == cncRepoUrl
+            }
+            if (!alreadyAdded) {
+                addRepository(cncRepoUrl).onFailure { error ->
+                    Log.w(TAG, "Could not add the bundled CNC Verse repository: ${error.message}")
+                }
+            }
+        }
+    }
+
     companion object {
+        private const val CNC_VERSE_REPO_URL =
+            "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CNC.json"
         private const val MAX_PARALLEL_DOWNLOADS = 10
         private const val STARTUP_REFRESH_MIN_AGE_MS = 6 * 60 * 60 * 1000L
     }
